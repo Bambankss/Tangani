@@ -6,9 +6,9 @@
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-md-6 col-lg-5">
-            <div class="card card-tangani p-4 p-md-5">
+            <div class="tgn-card p-4 p-md-5">
                 <h1 class="h4 fw-bold mb-1">Reset Kata Sandi</h1>
-                <p class="small text-muted mb-4">Masukkan email akun Anda. Kami akan mengirimkan tautan untuk mengatur ulang kata sandi.</p>
+                <p class="small tgn-muted mb-4">Masukkan email akun Anda. Kami akan mengirimkan tautan untuk mengatur ulang kata sandi.</p>
 
                 <form method="POST" action="{{ route('password.email') }}">
                     @csrf
@@ -21,7 +21,7 @@
                     </div>
                 </form>
                 <div class="text-center small">
-                    <a href="{{ route('login') }}" class="text-tangani text-decoration-none">Kembali ke halaman masuk</a>
+                    <a href="{{ route('login') }}" class="fw-medium text-decoration-none">Kembali ke halaman masuk</a>
                 </div>
             </div>
         </div>

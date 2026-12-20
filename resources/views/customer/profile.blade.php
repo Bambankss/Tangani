@@ -9,9 +9,9 @@
             @include('customer.partials.sidebar')
         </div>
         <div class="col-lg-9">
-            <div class="card card-tangani p-4">
+            <div class="tgn-card p-4">
                 <h1 class="h5 fw-bold mb-1">Edit Profil Pelanggan</h1>
-                <p class="small text-muted mb-4">Alamat bersifat opsional; Anda tetap bebas memilih wilayah pencarian kapan saja.</p>
+                <p class="small tgn-muted mb-4">Alamat bersifat opsional; Anda tetap bebas memilih wilayah pencarian kapan saja.</p>
 
                 <form method="POST" action="{{ route('customer.profile.update') }}">
                     @csrf @method('PUT')
@@ -29,7 +29,7 @@
                             <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" class="form-control" required>
                         </div>
                         <div class="col-12">
-                            <label class="form-label small fw-semibold">Alamat <span class="text-muted fw-normal">(Opsional)</span></label>
+                            <label class="form-label small fw-semibold">Alamat <span class="tgn-muted fw-normal">(Opsional)</span></label>
                             <textarea name="address" rows="3" class="form-control">{{ old('address', $user->address) }}</textarea>
                         </div>
                     </div>

@@ -6,13 +6,13 @@
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="card card-tangani p-4 p-md-5">
+            <div class="tgn-card p-4 p-md-5">
                 <h1 class="h4 fw-bold mb-1">Daftarkan Usaha Teknisi Anda</h1>
-                <p class="small text-muted mb-4">Profil Anda dapat langsung dipublikasikan tanpa menunggu persetujuan admin. Setelah mendaftar, Anda dapat menambahkan layanan, harga, gambar, dan wilayah layanan.</p>
+                <p class="small tgn-muted mb-4">Profil Anda dapat langsung dipublikasikan tanpa menunggu persetujuan admin. Setelah mendaftar, Anda dapat menambahkan layanan, harga, gambar, dan wilayah layanan.</p>
 
                 <form method="POST" action="{{ route('register.technician') }}">
                     @csrf
-                    <h2 class="h6 fw-bold text-tangani border-bottom pb-2 mb-3">1. Informasi Akun</h2>
+                    <h2 class="h6 fw-bold tgn-text-deep border-bottom border-tgn pb-2 mb-3">1. Informasi Akun</h2>
                     <div class="row g-3 mb-3">
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Nama Pemilik / Teknisi</label>
@@ -22,7 +22,7 @@
                             <label class="form-label small fw-semibold">Nomor Telepon Akun</label>
                             <input type="text" name="phone" value="{{ old('phone') }}" class="form-control" required placeholder="08xxxxxxxxxx">
                         </div>
-                        <div class="col-md-12">
+                        <div class="col-12">
                             <label class="form-label small fw-semibold">Email Login</label>
                             <input type="email" name="email" value="{{ old('email') }}" class="form-control" required>
                         </div>
@@ -36,14 +36,14 @@
                         </div>
                     </div>
 
-                    <h2 class="h6 fw-bold text-tangani border-bottom pb-2 mb-3 mt-4">2. Profil Usaha / Penyedia Jasa</h2>
+                    <h2 class="h6 fw-bold tgn-text-deep border-bottom border-tgn pb-2 mb-3 mt-4">2. Profil Usaha / Penyedia Jasa</h2>
                     <div class="row g-3 mb-3">
                         <div class="col-md-7">
                             <label class="form-label small fw-semibold">Nama Usaha / Teknisi</label>
                             <input type="text" name="business_name" value="{{ old('business_name') }}" class="form-control" required placeholder="Contoh: Sejuk Rafflesia AC">
                         </div>
                         <div class="col-md-5">
-                            <label class="form-label small fw-semibold">Jam Operasional <span class="text-muted fw-normal">(Opsional)</span></label>
+                            <label class="form-label small fw-semibold">Jam Operasional <span class="tgn-muted fw-normal">(Opsional)</span></label>
                             <input type="text" name="operating_hours" value="{{ old('operating_hours') }}" class="form-control" placeholder="Senin–Sabtu, 08:00–17:00">
                         </div>
                         <div class="col-12">
@@ -72,7 +72,7 @@
                             <input type="text" name="contact_phone" value="{{ old('contact_phone') }}" class="form-control" required placeholder="08xxxxxxxxxx">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">Nomor WhatsApp <span class="text-muted fw-normal">(Opsional)</span></label>
+                            <label class="form-label small fw-semibold">Nomor WhatsApp <span class="tgn-muted fw-normal">(Opsional)</span></label>
                             <input type="text" name="whatsapp_number" value="{{ old('whatsapp_number') }}" class="form-control" placeholder="Otomatis sama jika dikosongkan">
                         </div>
                     </div>

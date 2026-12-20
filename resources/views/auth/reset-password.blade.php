@@ -6,7 +6,7 @@
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-md-6 col-lg-5">
-            <div class="card card-tangani p-4 p-md-5">
+            <div class="tgn-card p-4 p-md-5">
                 <h1 class="h4 fw-bold mb-3">Buat Kata Sandi Baru</h1>
 
                 <form method="POST" action="{{ route('password.update') }}">

@@ -9,19 +9,20 @@
             @include('technician.partials.sidebar')
         </div>
         <div class="col-lg-9">
-            <div class="card card-tangani p-4">
+            @include('technician.partials.stepper')
+            <div class="tgn-card p-4">
                 <h1 class="h5 fw-bold mb-1">Kelola Wilayah Layanan (Kota Bengkulu)</h1>
-                <p class="small text-muted mb-4">Pilih seluruh kelurahan yang dapat Anda jangkau. Wilayah layanan terpisah dari alamat usaha Anda.</p>
+                <p class="small tgn-muted mb-4">Pilih seluruh kelurahan yang dapat Anda jangkau. Wilayah layanan terpisah dari alamat usaha Anda.</p>
 
                 <form method="POST" action="{{ route('technician.areas.update') }}">
                     @csrf @method('PUT')
                     <div class="row g-3 mb-4">
                         @foreach($districts as $district)
                             <div class="col-md-6">
-                                <div class="border rounded-3 p-3 h-100">
+                                <div class="tgn-inner-box p-3 h-100">
                                     <div class="d-flex justify-content-between align-items-center mb-2">
-                                        <span class="fw-bold small text-tangani">Kec. {{ $district->name }}</span>
-                                        <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none toggle-district" data-district="{{ $district->id }}">
+                                        <span class="fw-bold small tgn-text-deep">Kec. {{ $district->name }}</span>
+                                        <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold toggle-district" data-district="{{ $district->id }}">
                                             Pilih semua
                                         </button>
                                     </div>

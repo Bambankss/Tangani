@@ -6,11 +6,11 @@
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-md-6 col-lg-5">
-            <div class="card card-tangani p-4 p-md-5">
+            <div class="tgn-card p-4 p-md-5">
                 <div class="text-center mb-4">
                     <span class="brand-mark mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.4rem;"><i class="bi bi-wrench-adjustable"></i></span>
                     <h1 class="h4 fw-bold mb-1">Masuk ke TANGANI</h1>
-                    <p class="small text-muted mb-0">Kelola ulasan, profil teknisi, atau administrasi platform.</p>
+                    <p class="small tgn-muted mb-0">Kelola ulasan, profil teknisi, atau administrasi platform.</p>
                 </div>
 
                 <form method="POST" action="{{ route('login') }}">
@@ -23,7 +23,7 @@
                     <div class="mb-3">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <label class="form-label small fw-semibold mb-0">Kata Sandi</label>
-                            <a href="{{ route('password.request') }}" class="small text-tangani text-decoration-none">Lupa password?</a>
+                            <a href="{{ route('password.request') }}" class="small fw-medium text-decoration-none">Lupa password?</a>
                         </div>
                         <input type="password" name="password" class="form-control" required placeholder="••••••••">
                     </div>
@@ -38,13 +38,13 @@
                     </div>
                 </form>
 
-                <hr class="my-3">
-                <div class="text-center small text-muted">
+                <hr class="border-tgn my-3">
+                <div class="text-center small tgn-muted">
                     Belum punya akun?
                     <div class="d-flex justify-content-center gap-3 mt-2">
-                        <a href="{{ route('register.customer') }}" class="fw-semibold text-tangani text-decoration-none">Daftar Pelanggan</a>
-                        <span class="text-muted">•</span>
-                        <a href="{{ route('register.technician') }}" class="fw-semibold text-tangani text-decoration-none">Daftar Teknisi</a>
+                        <a href="{{ route('register.customer') }}" class="fw-semibold text-decoration-none">Daftar Pelanggan</a>
+                        <span>•</span>
+                        <a href="{{ route('register.technician') }}" class="fw-semibold text-decoration-none">Daftar Teknisi</a>
                     </div>
                 </div>
             </div>

@@ -37,6 +37,17 @@ class ProviderPublicController extends Controller
             ->paginate(6)
             ->withQueryString();
 
+        $ratingCountsRaw = $provider->visibleReviews()
+            ->selectRaw('rating, COUNT(*) as total')
+            ->groupBy('rating')
+            ->pluck('total', 'rating')
+            ->all();
+
+        $ratingDistribution = [];
+        for ($star = 5; $star >= 1; $star--) {
+            $ratingDistribution[$star] = (int) ($ratingCountsRaw[$star] ?? 0);
+        }
+
         $userReview = null;
         $reportedReviewIds = [];
 
@@ -63,6 +74,7 @@ class ProviderPublicController extends Controller
         return view('providers.show', compact(
             'provider',
             'reviews',
+            'ratingDistribution',
             'userReview',
             'reportedReviewIds',
             'groupedAreas',

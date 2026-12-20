@@ -23,7 +23,21 @@ class HomeController extends Controller
             ->orderBy('name')
             ->get();
 
-        $districts = District::orderBy('name')->get();
+        $districts = District::with('villages')->orderBy('name')->get();
+
+        $popularSubcategories = Category::query()
+            ->active()
+            ->whereNotNull('parent_id')
+            ->with('parent')
+            ->withCount([
+                'services as active_provider_count' => fn ($sq) => $sq
+                    ->where('is_available', true)
+                    ->whereHas('provider', fn ($pq) => $pq->publiclyVisible()),
+            ])
+            ->orderByDesc('active_provider_count')
+            ->orderBy('name')
+            ->take(8)
+            ->get();
 
         $featuredProviders = Provider::query()
             ->publiclyVisible()
@@ -41,6 +55,6 @@ class HomeController extends Controller
             'reviews' => Review::visible()->count(),
         ];
 
-        return view('home', compact('categories', 'districts', 'featuredProviders', 'stats'));
+        return view('home', compact('categories', 'districts', 'popularSubcategories', 'featuredProviders', 'stats'));
     }
 }

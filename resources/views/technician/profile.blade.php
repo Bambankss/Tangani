@@ -9,14 +9,15 @@
             @include('technician.partials.sidebar')
         </div>
         <div class="col-lg-9">
-            <div class="card card-tangani p-4">
+            @include('technician.partials.stepper')
+            <div class="tgn-card p-4">
                 <h1 class="h5 fw-bold mb-1">Edit Profil Usaha & Foto</h1>
-                <p class="small text-muted mb-4">Informasi lokasi usaha dan wilayah layanan dikelola secara terpisah.</p>
+                <p class="small tgn-muted mb-4">Informasi lokasi usaha dan wilayah layanan dikelola secara terpisah.</p>
 
                 <form method="POST" action="{{ route('technician.profile.update') }}" enctype="multipart/form-data">
                     @csrf @method('PUT')
 
-                    <div class="mb-4 p-3 border rounded-3 bg-light d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+                    <div class="mb-4 p-3 tgn-inner-box d-flex flex-column flex-sm-row align-items-sm-center gap-3">
                         @if($provider->photo_url)
                             <img src="{{ $provider->photo_url }}" alt="{{ $provider->business_name }}" class="provider-avatar provider-avatar-lg">
                         @else
@@ -29,7 +30,7 @@
                             @if($provider->photo_path)
                                 <div class="form-check mt-2">
                                     <input class="form-check-input" type="checkbox" name="remove_photo" value="1" id="removePhoto">
-                                    <label class="form-check-label small text-danger" for="removePhoto">Hapus foto saat ini</label>
+                                    <label class="form-check-label small fw-semibold" for="removePhoto">Hapus foto saat ini</label>
                                 </div>
                             @endif
                         </div>
@@ -70,15 +71,15 @@
                             <input type="text" name="contact_phone" value="{{ old('contact_phone', $provider->contact_phone) }}" class="form-control" required>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">Nomor WhatsApp <span class="text-muted fw-normal">(Opsional)</span></label>
+                            <label class="form-label small fw-semibold">Nomor WhatsApp <span class="tgn-muted fw-normal">(Opsional)</span></label>
                             <input type="text" name="whatsapp_number" value="{{ old('whatsapp_number', $provider->whatsapp_number) }}" class="form-control" placeholder="08xxxxxxxxxx">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">Latitude <span class="text-muted fw-normal">(Opsional)</span></label>
+                            <label class="form-label small fw-semibold">Latitude <span class="tgn-muted fw-normal">(Opsional)</span></label>
                             <input type="text" name="latitude" value="{{ old('latitude', $provider->latitude) }}" class="form-control" placeholder="-3.792845">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">Longitude <span class="text-muted fw-normal">(Opsional)</span></label>
+                            <label class="form-label small fw-semibold">Longitude <span class="tgn-muted fw-normal">(Opsional)</span></label>
                             <input type="text" name="longitude" value="{{ old('longitude', $provider->longitude) }}" class="form-control" placeholder="102.260764">
                         </div>
                     </div>

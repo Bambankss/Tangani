@@ -21,6 +21,19 @@ class SearchController extends Controller
         $subcategoryId = $request->integer('subcategory_id') ?: null;
         $districtId = $request->integer('district_id') ?: null;
         $villageId = $request->integer('village_id') ?: null;
+
+        // Support unified location parameter from hero search bar (e.g. "district:1" or "village:12")
+        $locationParam = (string) $request->query('location', '');
+        if (! $districtId && ! $villageId && $locationParam !== '') {
+            if (str_starts_with($locationParam, 'village:')) {
+                $villageId = (int) substr($locationParam, 8) ?: null;
+                if ($villageId) {
+                    $districtId = Village::where('id', $villageId)->value('district_id');
+                }
+            } elseif (str_starts_with($locationParam, 'district:')) {
+                $districtId = (int) substr($locationParam, 9) ?: null;
+            }
+        }
         $minPrice = $request->filled('min_price') ? max(0, (int) $request->query('min_price')) : null;
         $maxPrice = $request->filled('max_price') ? max(0, (int) $request->query('max_price')) : null;
         $minRating = $request->filled('min_rating') ? (float) $request->query('min_rating') : null;

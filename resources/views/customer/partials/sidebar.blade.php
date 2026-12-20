@@ -1,5 +1,5 @@
-<div class="card card-tangani p-3">
-    <div class="small text-muted fw-semibold px-2 mb-2">Menu Pelanggan</div>
+<div class="panel-sidebar p-3">
+    <div class="sidebar-label px-2 mb-2">Menu Pelanggan</div>
     <nav class="nav flex-column panel-nav">
         <a class="nav-link {{ request()->routeIs('customer.dashboard') ? 'active' : '' }}" href="{{ route('customer.dashboard') }}">
             <i class="bi bi-speedometer2 me-2"></i>Ringkasan
@@ -11,7 +11,7 @@
             <i class="bi bi-star me-2"></i>Ulasan Saya
         </a>
         <a class="nav-link" href="{{ route('search.index') }}">
-            <i class="bi bi-search me-2"></i>Cari Teknisi
+            <i class="bi bi-search me-2"></i>Jelajahi Teknisi
         </a>
     </nav>
 </div>

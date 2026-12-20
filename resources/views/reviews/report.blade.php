@@ -4,16 +4,16 @@
 
 @section('content')
 <div class="container py-5" style="max-width: 680px;">
-    <div class="card card-tangani p-4 p-md-5">
-        <h1 class="h4 fw-bold mb-1"><i class="bi bi-flag text-danger me-2"></i>Laporkan Ulasan</h1>
-        <p class="small text-muted mb-4">Laporan tidak otomatis menghapus ulasan. Admin akan meninjau berdasarkan aturan platform.</p>
+    <div class="tgn-card p-4 p-md-5">
+        <h1 class="h4 fw-bold mb-1"><i class="bi bi-flag me-2 tgn-text-deep"></i>Laporkan Ulasan</h1>
+        <p class="small tgn-muted mb-4">Laporan tidak otomatis menghapus ulasan. Admin akan meninjau berdasarkan aturan platform.</p>
 
-        <div class="border rounded-3 p-3 bg-light mb-4">
-            <div class="small text-muted mb-1">
+        <div class="tgn-inner-box p-3 mb-4">
+            <div class="small tgn-muted mb-1">
                 Ulasan untuk <strong>{{ $review->provider->business_name }}</strong> oleh <strong>{{ $review->user->name }}</strong>
             </div>
             <div class="mb-1">@include('partials.rating-stars', ['rating' => $review->rating])</div>
-            <p class="small mb-0 text-secondary">{{ $review->comment }}</p>
+            <p class="small mb-0">{{ $review->comment }}</p>
         </div>
 
         <form method="POST" action="{{ route('reviews.report.store', $review) }}">
@@ -34,8 +34,8 @@
             </div>
 
             <div class="d-flex gap-2">
-                <button type="submit" class="btn btn-danger">Kirim Laporan</button>
-                <a href="{{ url()->previous() }}" class="btn btn-light border">Batal</a>
+                <button type="submit" class="btn btn-tgn-dark">Kirim Laporan</button>
+                <a href="{{ url()->previous() }}" class="btn btn-tgn-ghost">Batal</a>
             </div>
         </form>
     </div>

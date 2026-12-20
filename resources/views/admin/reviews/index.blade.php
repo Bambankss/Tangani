@@ -11,40 +11,40 @@
         <div class="col-lg-9">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <h1 class="h5 fw-bold mb-0">Moderasi Ulasan</h1>
-                <div class="btn-group btn-group-sm">
-                    <a href="{{ route('admin.reviews.index') }}" class="btn {{ $status === '' ? 'btn-tangani' : 'btn-outline-tangani' }}">Semua</a>
-                    <a href="{{ route('admin.reviews.index', ['status' => 'visible']) }}" class="btn {{ $status === 'visible' ? 'btn-tangani' : 'btn-outline-tangani' }}">Visible</a>
-                    <a href="{{ route('admin.reviews.index', ['status' => 'hidden']) }}" class="btn {{ $status === 'hidden' ? 'btn-tangani' : 'btn-outline-tangani' }}">Hidden</a>
+                <div class="d-flex gap-1">
+                    <a href="{{ route('admin.reviews.index') }}" class="btn btn-sm {{ $status === '' ? 'btn-tangani' : 'btn-outline-tangani' }}">Semua</a>
+                    <a href="{{ route('admin.reviews.index', ['status' => 'visible']) }}" class="btn btn-sm {{ $status === 'visible' ? 'btn-tangani' : 'btn-outline-tangani' }}">Visible</a>
+                    <a href="{{ route('admin.reviews.index', ['status' => 'hidden']) }}" class="btn btn-sm {{ $status === 'hidden' ? 'btn-tangani' : 'btn-outline-tangani' }}">Hidden</a>
                 </div>
             </div>
 
-            <div class="alert alert-info small border-0 shadow-sm mb-3">
+            <div class="tgn-disclaimer mb-3">
                 <i class="bi bi-shield-check me-1"></i>
                 <strong>Kebijakan Moderasi:</strong> Jangan menyembunyikan ulasan hanya karena rating rendah atau komentar negatif. Tindakan moderasi wajib berdasarkan pelanggaran aturan platform dengan catatan yang jelas.
             </div>
 
             <div class="d-flex flex-column gap-3">
                 @foreach($reviews as $review)
-                    <div class="card card-tangani p-4">
+                    <div class="tgn-card p-4">
                         <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                             <div>
-                                <div class="fw-bold small">{{ $review->provider?->business_name }} <span class="text-muted fw-normal">• oleh {{ $review->user?->name }}</span></div>
+                                <div class="fw-bold small">{{ $review->provider?->business_name }} <span class="tgn-muted fw-normal">• oleh {{ $review->user?->name }}</span></div>
                                 <div class="small">
                                     @include('partials.rating-stars', ['rating' => $review->rating])
-                                    <span class="text-muted ms-1">{{ $review->created_at->translatedFormat('d M Y') }}</span>
+                                    <span class="tgn-muted ms-1">{{ $review->created_at->translatedFormat('d M Y') }}</span>
                                     @if($review->reports_count > 0)
-                                        <span class="badge badge-soft-warning ms-1">{{ $review->reports_count }} laporan</span>
+                                        <span class="badge badge-tgn-draft ms-1"><i class="bi bi-flag me-1"></i>{{ $review->reports_count }} laporan</span>
                                     @endif
                                 </div>
                             </div>
-                            <span class="badge {{ $review->isVisible() ? 'badge-soft-success' : 'badge-soft-secondary' }}">
+                            <span class="badge {{ $review->isVisible() ? 'badge-tgn-active' : 'badge-tgn-alert' }}">
                                 {{ $review->status }}
                             </span>
                         </div>
-                        <p class="small text-secondary mb-3">{{ $review->comment }}</p>
+                        <p class="small mb-3">{{ $review->comment }}</p>
 
                         @if($review->moderation_note)
-                            <div class="small text-muted bg-light rounded p-2 mb-3">
+                            <div class="tgn-inner-box p-2 px-3 small mb-3">
                                 <strong>Catatan terakhir:</strong> {{ $review->moderation_note }}
                                 @if($review->moderator) — oleh {{ $review->moderator->name }}@endif
                             </div>

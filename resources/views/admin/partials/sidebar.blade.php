@@ -1,5 +1,5 @@
-<div class="card card-tangani p-3">
-    <div class="small text-muted fw-semibold px-2 mb-2">Panel Admin</div>
+<div class="panel-sidebar p-3">
+    <div class="sidebar-label px-2 mb-2">Panel Admin</div>
     <nav class="nav flex-column panel-nav">
         <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
             <i class="bi bi-speedometer2 me-2"></i>Ringkasan

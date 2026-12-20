@@ -11,7 +11,7 @@
         <div class="col-lg-9">
             <h1 class="h5 fw-bold mb-3">Pengelolaan Profil Teknisi</h1>
 
-            <form method="GET" class="card card-tangani p-3 mb-3">
+            <form method="GET" class="tgn-card p-3 mb-3">
                 <div class="row g-2">
                     <div class="col-md-7">
                         <input type="text" name="q" value="{{ $search }}" class="form-control form-control-sm" placeholder="Cari nama usaha atau pemilik...">
@@ -30,10 +30,10 @@
                 </div>
             </form>
 
-            <div class="card card-tangani overflow-hidden">
+            <div class="tgn-card overflow-hidden">
                 <div class="table-responsive">
-                    <table class="table align-middle mb-0 small">
-                        <thead class="table-light">
+                    <table class="table table-hover align-middle mb-0 small">
+                        <thead>
                             <tr>
                                 <th>Usaha</th>
                                 <th>Layanan / Ulasan</th>
@@ -45,22 +45,23 @@
                             @foreach($providers as $provider)
                                 <tr>
                                     <td>
-                                        <a href="{{ route('providers.show', $provider->slug) }}" target="_blank" class="fw-semibold text-decoration-none text-dark">
+                                        <a href="{{ route('providers.show', $provider->slug) }}" target="_blank" rel="noopener" class="fw-semibold text-decoration-none" style="color: var(--tgn-abyss);">
                                             {{ $provider->business_name }}
                                         </a>
-                                        <div class="text-muted">{{ $provider->user?->name }} • {{ $provider->village?->name }}</div>
+                                        <div class="tgn-muted">{{ $provider->user?->name }} • {{ $provider->village?->name }}</div>
                                     </td>
                                     <td>
                                         <div>{{ $provider->services_count }} layanan</div>
-                                        <div class="text-muted">{{ $provider->rating_count > 0 ? '★ ' . number_format($provider->rating_avg, 1) . ' (' . $provider->rating_count . ')' : 'Belum ada ulasan' }}</div>
+                                        <div class="tgn-muted">{{ $provider->rating_count > 0 ? '★ ' . number_format($provider->rating_avg, 1) . ' (' . $provider->rating_count . ')' : 'Belum ada ulasan' }}</div>
                                     </td>
                                     <td>
-                                        <span class="badge {{ $provider->status === 'published' ? 'badge-soft-success' : ($provider->status === 'suspended' ? 'badge-soft-danger' : 'badge-soft-warning') }}">
+                                        <span class="badge {{ $provider->status === 'published' ? 'badge-tgn-active' : ($provider->status === 'suspended' ? 'badge-tgn-alert' : 'badge-tgn-draft') }}">
                                             {{ $provider->status }}
                                         </span>
                                     </td>
                                     <td class="text-end">
-                                        <form method="POST" action="{{ route('admin.providers.status', $provider) }}" class="d-inline-flex gap-1">
+                                        <form method="POST" action="{{ route('admin.providers.status', $provider) }}" class="d-inline-flex gap-1"
+                                              data-confirm="Ubah status profil '{{ $provider->business_name }}'?">
                                             @csrf @method('PATCH')
                                             <select name="status" class="form-select form-select-sm" style="width: auto;">
                                                 <option value="published" @selected($provider->status === 'published')>published</option>

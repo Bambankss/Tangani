@@ -9,9 +9,10 @@
             @include('technician.partials.sidebar')
         </div>
         <div class="col-lg-9">
-            <div class="card card-tangani p-4">
+            @include('technician.partials.stepper')
+            <div class="tgn-card p-4">
                 <h1 class="h5 fw-bold mb-1">{{ $isEdit ? 'Edit Layanan' : 'Tambah Layanan Baru' }}</h1>
-                <p class="small text-muted mb-4">Harga yang ditampilkan merupakan estimasi awal dari Anda.</p>
+                <p class="small tgn-muted mb-4">Harga yang ditampilkan merupakan estimasi awal dari Anda.</p>
 
                 <form method="POST" action="{{ $isEdit ? route('technician.services.update', $service) : route('technician.services.store') }}" enctype="multipart/form-data">
                     @csrf
@@ -40,7 +41,7 @@
                             </select>
                         </div>
                         <div class="col-12">
-                            <label class="form-label small fw-semibold">Deskripsi Layanan <span class="text-muted fw-normal">(Opsional)</span></label>
+                            <label class="form-label small fw-semibold">Deskripsi Layanan <span class="tgn-muted fw-normal">(Opsional)</span></label>
                             <textarea name="description" rows="3" class="form-control">{{ old('description', $service->description) }}</textarea>
                         </div>
                         <div class="col-md-4">
@@ -78,32 +79,32 @@
                             $remainingSlots = max(0, config('tangani.max_service_images', 3) - ($isEdit ? $service->images->count() : 0));
                         @endphp
                         <div class="col-12">
-                            <label class="form-label small fw-semibold">Gambar Layanan <span class="text-muted fw-normal">(Opsional, maks. {{ config('tangani.max_service_images', 3) }} gambar total)</span></label>
+                            <label class="form-label small fw-semibold">Gambar Layanan <span class="tgn-muted fw-normal">(Opsional, maks. {{ config('tangani.max_service_images', 3) }} gambar total)</span></label>
                             @if($remainingSlots > 0)
                                 <input type="file" name="images[]" multiple accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm">
                                 <div class="form-text">Sisa slot: {{ $remainingSlots }} gambar. Format JPG/PNG/WebP, maks. 2 MB per file.</div>
                             @else
-                                <div class="small text-muted">Batas maksimal 3 gambar telah tercapai. Hapus salah satu gambar di bawah untuk mengunggah baru.</div>
+                                <div class="small tgn-muted">Batas maksimal 3 gambar telah tercapai. Hapus salah satu gambar di bawah untuk mengunggah baru.</div>
                             @endif
                         </div>
                     </div>
 
                     <div class="d-flex gap-2 mt-4">
                         <button type="submit" class="btn btn-tangani">{{ $isEdit ? 'Simpan Perubahan' : 'Simpan Layanan' }}</button>
-                        <a href="{{ route('technician.services.index') }}" class="btn btn-light border">Batal</a>
+                        <a href="{{ route('technician.services.index') }}" class="btn btn-tgn-ghost">Batal</a>
                     </div>
                 </form>
 
                 @if($isEdit && $service->images->isNotEmpty())
-                    <hr class="my-4">
+                    <hr class="border-tgn my-4">
                     <div class="small fw-semibold mb-2">Gambar Saat Ini</div>
                     <div class="d-flex flex-wrap gap-3">
                         @foreach($service->images as $img)
-                            <div class="border rounded-3 p-2 text-center">
+                            <div class="tgn-inner-box p-2 text-center">
                                 <img src="{{ $img->url }}" alt="" class="service-thumb mb-2 d-block">
-                                <form method="POST" action="{{ route('technician.services.images.destroy', [$service, $img]) }}" onsubmit="return confirm('Hapus gambar ini?')">
+                                <form method="POST" action="{{ route('technician.services.images.destroy', [$service, $img]) }}" data-confirm="Hapus gambar layanan ini?">
                                     @csrf @method('DELETE')
-                                    <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2">Hapus</button>
+                                    <button type="submit" class="btn btn-tgn-outline-dark btn-sm py-0 px-2">Hapus</button>
                                 </form>
                             </div>
                         @endforeach

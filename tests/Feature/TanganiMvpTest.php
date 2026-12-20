@@ -81,6 +81,15 @@ class TanganiMvpTest extends TestCase
         $this->get('/cari?min_price=200000&max_price=400000')
             ->assertOk()
             ->assertSee('Sejuk Rafflesia AC');
+
+        // Unified hero search bar location param (village & district)
+        $this->get('/cari?location=village:' . $village->id)
+            ->assertOk()
+            ->assertSee('Sejuk Rafflesia AC');
+
+        $this->get('/cari?location=district:' . $village->district_id)
+            ->assertOk()
+            ->assertSee('Sejuk Rafflesia AC');
     }
 
     public function test_customer_review_crud_and_rating_recalculation(): void

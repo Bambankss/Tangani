@@ -1,58 +1,110 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TANGANI — Temukan Layanan, Dapatkan Solusi
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**TANGANI** adalah platform direktori pencarian dan rekomendasi teknisi atau penyedia jasa lokal berbasis web untuk wilayah **Kota Bengkulu**. Aplikasi ini membantu masyarakat menemukan dan membandingkan penyedia jasa berdasarkan kategori layanan, wilayah kelurahan, estimasi harga, dan ulasan pelanggan, lalu menghubungi teknisi secara langsung melalui telepon atau WhatsApp.
 
-## About Laravel
+> **Catatan Ruang Lingkup:** TANGANI berfokus pada penemuan dan rekomendasi penyedia jasa. Platform ini **tidak** menangani pemesanan jasa, pembayaran online, penawaran harga, chat internal, maupun pelaksanaan pekerjaan.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi yang Digunakan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend:** Laravel 13 (PHP)
+- **Frontend:** Blade, Bootstrap 5 (CDN), Bootstrap Icons, CSS kustom (`public/css/tangani.css` — tanpa build Vite)
+- **Database:** PostgreSQL (Supabase) / SQLite (pengembangan lokal)
+- **Storage Media:** Disk lokal `public` (siap diarahkan ke Supabase Storage S3-compatible)
+- **Pengujian:** PHPUnit
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Fitur Utama
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Halaman Publik
+- **Beranda:** Hero pencarian cepat (kata kunci, kategori, dan kecamatan/kelurahan), *chip* subkategori populer, ringkasan cakupan direktori, daftar kategori ringkas, dan profil teknisi pilihan.
+- **Kategori & Subkategori Layanan:** Daftar struktur 2 level kategori (6 kategori induk & 21 subkategori) beserta jumlah penyedia jasa aktif.
+- **Pencarian, Filter & Pengurutan:** Pencarian berdasarkan kata kunci, kategori/subkategori, kecamatan/kelurahan, rentang harga (mendukung tipe `fixed`, `range`, dan `starting_from`), rating minimum, serta pengurutan relevansi, rating tertinggi, harga terendah, dan harga tertinggi. Dilengkapi sidebar filter di desktop dan *offcanvas drawer* di mobile.
+- **Rekomendasi *Rule-Based*:** Menampilkan hingga 5 teknisi paling relevan berdasarkan bobot skor (subkategori, kategori, wilayah, harga, rating, dan jumlah ulasan). Teknisi baru tanpa ulasan tetap diberi skor netral agar berpeluang muncul.
+- **Detail Profil Teknisi:** Header profil, tab navigasi seksi (`Layanan`, `Wilayah`, `Ulasan`, `Serupa`), daftar layanan & galeri gambar (*lightbox*), wilayah layanan per kecamatan, distribusi rating, ulasan publik, tombol kontak langsung (WhatsApp & Telepon + *sticky bottom bar* di mobile), dan *disclaimer* platform.
+- **Halaman Legal:** Ketentuan Layanan dan Kebijakan Privasi.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 2. Autentikasi & Keamanan
+- **Registrasi Terpisah:** Pendaftaran publik untuk **Pelanggan** dan **Teknisi** (akun admin dibuat melalui seeder).
+- **Login, Logout & Reset Password:** Autentikasi berbasis session Laravel dengan *hash* password dan tautan reset kata sandi.
+- **Pembatasan Akses & Anti-Spam:** Middleware role (`customer`, `technician`, `admin`), blokir otomatis akun `suspended`, Laravel Policy kepemilikan data, serta *rate limiting* pada login, registrasi, ulasan, dan laporan.
 
-## Agentic Development
+### 3. Fitur Pelanggan (`customer`)
+- **Dashboard & Edit Profil:** Ringkasan aktivitas serta pengelolaan data akun (alamat bersifat opsional).
+- **Rating & Ulasan:** Memberikan rating 1–5 dan komentar (maks. 1 ulasan per teknisi), serta mengedit atau menghapus ulasan milik sendiri. Rating rata-rata teknisi otomatis diperbarui.
+- **Pelaporan Ulasan:** Melaporkan ulasan yang dianggap melanggar aturan melalui modal cepat (tanpa duplikasi laporan `pending`).
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 4. Fitur Teknisi (`technician`)
+- **Dashboard & Status Publikasi:** Panel *step-by-step* 3 langkah (`Profil & Kontak` → `Layanan & Harga` → `Wilayah Layanan`). Teknisi dapat menyimpan sebagai `draft` atau langsung mempublikasikan profil (`published`) tanpa menunggu persetujuan admin.
+- **Profil Usaha & Media:** Pengelolaan nama usaha, deskripsi, lokasi usaha, kontak telepon/WhatsApp, jam operasional, dan foto profil/logo (JPG/PNG/WebP, maks. 2 MB).
+- **Pengelolaan Layanan & Harga:** CRUD layanan dengan tipe harga `Harga Tetap`, `Rentang Harga`, atau `Mulai Dari`, satuan harga terstandar, toggle ketersediaan, serta maks. 3 gambar per layanan.
+- **Pengelolaan Wilayah Layanan:** Pemilihan multi-kelurahan di seluruh 9 kecamatan dan 67 kelurahan Kota Bengkulu (terpisah dari lokasi usaha).
+- **Ulasan Masuk & Pelaporan:** Melihat ulasan yang diterima serta status moderasinya, dan melaporkan ulasan yang melanggar aturan.
 
-```bash
-composer require laravel/boost --dev
+### 5. Fitur Admin (`admin`)
+- **Dashboard Admin:** Ringkasan jumlah pengguna, teknisi publik, ulasan tampil, dan antrean laporan `pending` (juga tampil sebagai badge notifikasi di navbar).
+- **Pengelolaan Pengguna:** Daftar/filter akun dan pengaktifan atau penonaktifan (`active` / `suspended`).
+- **Pengelolaan Profil Teknisi:** Mengatur status profil (`draft`, `published`, `suspended`).
+- **Pengelolaan Kategori:** CRUD kategori & subkategori 2 level lengkap dengan ikon Bootstrap Icons dan proteksi integritas hapus (`RESTRICT` jika masih dipakai).
+- **Laporan Ulasan (`/admin/laporan`):** Tabel antrean pengaduan dari pengguna dengan modal **Tinjau** untuk menetapkan status laporan (`reviewed`, `resolved`, `rejected`), mencatat alasan keputusan, dan opsi menyembunyikan ulasan sekaligus.
+- **Moderasi Ulasan (`/admin/ulasan`):** Kontrol seluruh ulasan di platform (dua arah: `visible` ↔ `hidden`) dengan catatan moderasi wajib dan perhitungan ulang rating teknisi otomatis.
 
-php artisan boost:install
+---
+
+## Struktur Data Utama
+
+- `users` — akun (`customer`, `technician`, `admin`) dan status (`active`, `suspended`).
+- `districts` & `villages` — data resmi 9 kecamatan dan 67 kelurahan Kota Bengkulu.
+- `categories` — kategori & subkategori layanan (*self-referencing* `parent_id`).
+- `providers` — profil usaha teknisi, kontak, lokasi usaha, status, dan cache rating.
+- `provider_services` & `service_images` — daftar layanan, harga, satuan, dan gambar.
+- `provider_service_areas` — relasi banyak-ke-banyak teknisi dan kelurahan layanan.
+- `reviews` & `review_reports` — ulasan pelanggan, riwayat moderasi, dan laporan ulasan.
+
+---
+
+## Cara Menjalankan Secara Lokal
+
+1. **Install dependensi PHP:**
+   ```powershell
+   composer install
+   ```
+2. **Siapkan environment:**
+   ```powershell
+   copy .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan konfigurasi database di `.env` (PostgreSQL Supabase atau SQLite lokal). Jika memakai PostgreSQL di Laragon, aktifkan `extension=pdo_pgsql` dan `extension=pgsql` di `php.ini`.
+3. **Buat symlink storage:**
+   ```powershell
+   php artisan storage:link
+   ```
+4. **Migrasi & seed data awal:**
+   ```powershell
+   php artisan migrate --seed
+   ```
+5. **Jalankan server lokal:**
+   ```powershell
+   php artisan serve
+   ```
+   Akses melalui `http://127.0.0.1:8000` (tidak perlu menjalankan `npm run dev`).
+
+### Pengujian Otomatis
+
+```powershell
+php artisan test --filter=TanganiMvpTest
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Akun Demo (Seeder)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Kata sandi untuk seluruh akun demo: `password`
 
-## Code of Conduct
+- **Admin:** `admin@tangani.id`
+- **Pelanggan:** `budi@tangani.id`, `siti@tangani.id`, `andi@tangani.id`
+- **Teknisi:** `hendra.ac@tangani.id`, `riko.listrik@tangani.id`, `darma.ledeng@tangani.id`, `nadia.clean@tangani.id` *(teknisi baru tanpa ulasan)*
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+> Ganti seluruh kredensial demo dan pastikan `.env` tidak pernah di-commit ke repositori publik.

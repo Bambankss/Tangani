@@ -1,0 +1,79 @@
+@extends('layouts.app')
+
+@section('title', 'Kelola Layanan — TANGANI')
+
+@section('content')
+<div class="container py-4 py-md-5">
+    <div class="row g-4">
+        <div class="col-lg-3">
+            @include('technician.partials.sidebar')
+        </div>
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h1 class="h5 fw-bold mb-0">Layanan & Informasi Harga</h1>
+                    <p class="small text-muted mb-0">Tambahkan layanan lengkap dengan tipe harga, satuan, dan hingga 3 gambar.</p>
+                </div>
+                <a href="{{ route('technician.services.create') }}" class="btn btn-tangani btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i> Tambah Layanan
+                </a>
+            </div>
+
+            @if($services->isEmpty())
+                <div class="card card-tangani p-5 text-center">
+                    <i class="bi bi-list-check fs-1 text-muted mb-2"></i>
+                    <p class="small text-muted mb-3">Anda belum menambahkan layanan apa pun.</p>
+                    <a href="{{ route('technician.services.create') }}" class="btn btn-tangani btn-sm mx-auto">Tambah Layanan Pertama</a>
+                </div>
+            @else
+                <div class="d-flex flex-column gap-3">
+                    @foreach($services as $service)
+                        <div class="card card-tangani p-4">
+                            <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+                                <div>
+                                    <div class="d-flex flex-wrap gap-2 mb-2">
+                                        <span class="badge badge-soft-primary">{{ $service->category?->display_name }}</span>
+                                        <span class="badge {{ $service->is_available ? 'badge-soft-success' : 'badge-soft-secondary' }}">
+                                            {{ $service->is_available ? 'Tersedia' : 'Nonaktif' }}
+                                        </span>
+                                    </div>
+                                    <h2 class="h6 fw-bold mb-1">{{ $service->name }}</h2>
+                                    @if($service->description)
+                                        <p class="small text-muted mb-2">{{ $service->description }}</p>
+                                    @endif
+                                    @if($service->images->isNotEmpty())
+                                        <div class="d-flex flex-wrap gap-2 mt-2">
+                                            @foreach($service->images as $img)
+                                                <img src="{{ $img->url }}" alt="{{ $service->name }}" class="service-thumb">
+                                            @endforeach
+                                        </div>
+                                    @endif
+                                </div>
+                                <div class="text-md-end flex-shrink-0">
+                                    <div class="small text-muted">{{ $service->price_type_label }}</div>
+                                    <div class="fw-bold text-tangani fs-6">{{ $service->formatted_price }}</div>
+                                    <div class="small text-muted mb-3">{{ $service->price_unit }}</div>
+
+                                    <div class="d-flex flex-wrap justify-content-md-end gap-2">
+                                        <a href="{{ route('technician.services.edit', $service) }}" class="btn btn-outline-tangani btn-sm">Edit</a>
+                                        <form method="POST" action="{{ route('technician.services.toggle', $service) }}">
+                                            @csrf @method('PATCH')
+                                            <button type="submit" class="btn btn-light border btn-sm">
+                                                {{ $service->is_available ? 'Nonaktifkan' : 'Aktifkan' }}
+                                            </button>
+                                        </form>
+                                        <form method="POST" action="{{ route('technician.services.destroy', $service) }}" onsubmit="return confirm('Hapus layanan ini beserta gambarnya?')">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">Hapus</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </div>
+</div>
+@endsection
